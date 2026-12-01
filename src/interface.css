@@ -224,35 +224,30 @@ dialog { overscroll-behavior:contain; }
  }
  .tivan-home .v2-hero .hero-actions {
   display:grid;
-  grid-template-columns:minmax(0,1fr);
-  gap:.5rem;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:6px;
  }
  .hero-actions .hero-desktop-arrow { display:none; }
- .hero-actions .hero-mobile-arrow {
-  display:block;
-  inline-size:1.125rem;
-  block-size:1.125rem;
-  grid-column:3;
- }
  .tivan-home .v2-hero .hero-actions .btn {
   display:grid;
-  grid-template-columns:1.125rem minmax(0,1fr) 1.125rem;
-  justify-items:center;
+  place-items:center;
   inline-size:100%;
-  min-block-size:50px;
-  padding:.45rem .9rem;
+  min-inline-size:0;
+  block-size:44px;
+  min-block-size:44px;
+  padding:0 3px;
   border:1px solid #d8c6a9;
   border-radius:8px;
   background:#e2d2b8;
   color:#26231e;
-  font-size:.925rem;
+  font-size:clamp(.6875rem,3vw,.8125rem);
   font-weight:600;
   line-height:1.5;
   text-align:center;
+  white-space:nowrap;
   box-shadow:none;
   transition:background-color 140ms ease, transform 140ms ease;
  }
- .hero-actions .btn > span:first-child { grid-column:2; }
  .tivan-home .v2-hero .hero-actions .btn:active {
   background:#ccb797;
   transform:scale(.985);
