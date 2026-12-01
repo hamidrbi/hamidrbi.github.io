@@ -7,6 +7,7 @@ import {categories, fa} from './catalog.js';
 const arrow = '<span aria-hidden="true">↖</span>';
 const photo = (name, alt, width, height, eager = false) => `<img src="/assets/${name}.webp" alt="${alt}" width="${width}" height="${height}" ${eager ? 'fetchpriority="high"' : 'loading="lazy" decoding="async"'}>`;
 const cta = (href, text, style = 'primary') => `<a href="${href}" class="btn ${style}">${text}${arrow}</a>`;
+const heroCta = (href, text, style = 'primary') => `<a href="${href}" class="btn ${style}"><span>${text}</span><span class="hero-desktop-arrow" aria-hidden="true">↖</span><svg class="hero-mobile-arrow" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5m6-6-6 6 6 6"/></svg></a>`;
 const label = text => `<p class="v2-label">${text}</p>`;
 const title = (id, text) => `<h2 id="${id}" class="v2-title">${text}</h2>`;
 const catalogImage = index => photo(categoryImages[index], '', 351, 440);
@@ -28,7 +29,7 @@ export function home(info,products) {
    <div class="v2-hero-photo" data-drift><picture><source media="(max-width:760px)" srcset="/assets/hero-mobile.webp" width="695" height="1024">${photo('hero','نمای مفهومی خط پخت و هود استیل در آشپزخانه صنعتی',1536,1024,true)}</picture></div>
    <div class="wrap v2-hero-inner">
      <div class="v2-hero-copy">${label('تجهیزات آشپزخانه صنعتی تیوان')}<h1 id="tivan-title">تجربه پروژه‌های بزرگ،<br><span class="ent-slogan-clause">برای کسب‌وکارهای سراسر ایران</span></h1><p>هلدینگ صنعتی تیوان، از معرفی و انتخاب تجهیزات تا بررسی چیدمان و تأمین آشپزخانهٔ حرفه‌ای.</p>
-     <div class="actions">${cta('/shop','دیدن تجهیزات')}${cta('/studio','طراحی چیدمان','glass')}${cta('/request','تماس و مشاوره','glass')}</div></div>
+     <div class="actions hero-actions">${heroCta('/shop','دیدن تجهیزات')}${heroCta('/studio','طراحی چیدمان','glass')}${heroCta('/request','تماس و مشاوره','glass')}</div></div>
      <div class="v2-hero-foot"><a href="#tivan-intro"><span aria-hidden="true">↓</span> کشف تیوان</a><small>تصویر مفهومی آشپزخانه صنعتی</small></div>
    </div>
  </section>
