@@ -1,0 +1,2 @@
+export const presentation = typeof document !== 'undefined' && document.documentElement.dataset.presentation === 'true';
+export const makerCredit = `<div class="wrap maker-credit"><span dir="ltr" lang="en">Designed &amp; Developed by <a href="https://www.instagram.com/hamid.iweb/">HAMID.IWEB</a></span><span>طراحی و توسعه توسط <a href="https://www.instagram.com/hamid.iweb/" dir="ltr">HAMID.IWEB</a></span></div>`;
