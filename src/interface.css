@@ -222,13 +222,13 @@ dialog { overscroll-behavior:contain; }
   line-height:1.8;
   margin-block-end:1rem;
  }
- .tivan-home .v2-hero-copy > .actions {
+ .ultra-home .v2-hero-copy > .actions {
   display:grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap:6px;
  }
- .tivan-home .v2-hero-copy > .actions .btn > [aria-hidden="true"] { display:none; }
- .tivan-home .v2-hero-copy > .actions .btn {
+ .ultra-home .v2-hero-copy > .actions .btn > [aria-hidden="true"] { display:none; }
+ .ultra-home .v2-hero-copy > .actions .btn {
   display:grid;
   place-items:center;
   inline-size:100%;
@@ -248,17 +248,17 @@ dialog { overscroll-behavior:contain; }
   box-shadow:none;
   transition:background-color 140ms ease, transform 140ms ease;
  }
- .tivan-home .v2-hero-copy > .actions .btn:active {
+ .ultra-home .v2-hero-copy > .actions .btn:active {
   background:#ccb797;
   transform:scale(.985);
  }
- .tivan-home .v2-hero-copy > .actions .btn:focus-visible {
+ .ultra-home .v2-hero-copy > .actions .btn:focus-visible {
   outline:2px solid #f4e3c9;
   outline-offset:3px;
  }
 }
 
 @media (max-width:760px) and (prefers-reduced-motion:reduce) {
- .tivan-home .v2-hero-copy > .actions .btn { transition:none; }
- .tivan-home .v2-hero-copy > .actions .btn:active { transform:none; }
+ .ultra-home .v2-hero-copy > .actions .btn { transition:none; }
+ .ultra-home .v2-hero-copy > .actions .btn:active { transform:none; }
 }
