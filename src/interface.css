@@ -262,3 +262,90 @@ dialog { overscroll-behavior:contain; }
  .ultra-home .v2-hero-copy > .actions .btn { transition:none; }
  .ultra-home .v2-hero-copy > .actions .btn:active { transform:none; }
 }
+
+.cinema-scroll-cue,.cinema-fire-layer { display:none; }
+
+@media (max-width:760px) and (prefers-reduced-motion:no-preference) {
+ .cinema-opening-view #header .tools { display:none; }
+ .ultra-home .v2-hero.cinema-on {
+  --cinema-screen:100vh;
+  --cinema-screen:100svh;
+  --cinema-opening:calc(var(--cinema-screen) - var(--cinema-chrome,110px));
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  overflow:visible;
+ }
+ .ultra-home .v2-hero.cinema-on::after { display:none; }
+ .cinema-on .v2-hero-photo {
+  position:sticky;
+  inset:0 auto auto;
+  grid-area:1 / 1;
+  align-self:start;
+  inline-size:100%;
+  block-size:var(--cinema-screen);
+  block-size:max(var(--cinema-screen),100dvh);
+  overflow:hidden;
+ }
+ .cinema-on .v2-hero-photo img { object-position:52% 72%; }
+ .cinema-on .v2-hero-photo::after {
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(180deg,#0d151150 5%,#0d151174 35%,#0d1511e8 80%,#0d1511 100%);
+  opacity:var(--cinema-shade,0);
+  pointer-events:none;
+ }
+ .cinema-on .cinema-fire-layer {
+  display:block;
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+ }
+ .tivan-home .ultra-home .cinema-on .v2-hero-inner {
+  grid-area:1 / 1;
+  min-height:0;
+  padding-block-start:var(--cinema-opening);
+  pointer-events:none;
+ }
+ .cinema-on .v2-hero-inner a { pointer-events:auto; }
+ .tivan-home .cinema-on .v2-hero-copy {
+  animation:none;
+  padding-block:clamp(2rem,7svh,4rem) 2rem;
+  color:#fff9ed;
+ }
+ .cinema-on .v2-hero-copy .v2-label { opacity:var(--cinema-label,0); }
+ .cinema-on .v2-hero-copy :is(h1,p:not(.v2-label),.hero-actions) {
+  opacity:var(--cinema-opacity,0);
+  transform:translateY(var(--cinema-offset,22px));
+ }
+ .cinema-on .v2-hero-copy:focus-within :is(h1,p,.hero-actions) {
+  opacity:1;
+  transform:none;
+ }
+ .cinema-on .v2-hero-foot { text-shadow:0 1px 5px #000; }
+ .cinema-on .cinema-scroll-cue {
+  position:absolute;
+  display:grid;
+  place-items:center;
+  z-index:1;
+  inset-block-start:calc(var(--cinema-opening) - 44px - max(16px,env(safe-area-inset-bottom)));
+  inset-inline-start:50%;
+  margin-inline-start:-22px;
+  inline-size:44px;
+  block-size:44px;
+  border:1px solid #fff9;
+  border-radius:50%;
+  background:#1017117a;
+  color:#fff9ed;
+ }
+ .cinema-on .cinema-scroll-cue {
+  opacity:0;
+  visibility:hidden;
+  transition:opacity 180ms ease, visibility 180ms;
+ }
+ .cinema-opening-view .cinema-on .cinema-scroll-cue {
+  opacity:1;
+  visibility:visible;
+ }
+ .cinema-on .cinema-scroll-cue svg { inline-size:19px; block-size:19px; }
+}

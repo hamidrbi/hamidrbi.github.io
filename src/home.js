@@ -26,9 +26,9 @@ const solutions = [
 export function home(info,products) {
  return `<div class="v2-home ultra-home">
  <section class="v2-hero v2-dark" aria-labelledby="tivan-title">
-   <div class="v2-hero-photo" data-drift><picture><source media="(max-width:760px)" srcset="/assets/hero-mobile.webp" width="695" height="1024">${photo('hero','نمای مفهومی خط پخت و هود استیل در آشپزخانه صنعتی',1536,1024,true)}</picture></div>
+   <div class="v2-hero-photo" data-drift><picture><source media="(max-width:760px)" srcset="/assets/hero-mobile.webp" width="695" height="1024">${photo('hero','نمای مفهومی خط پخت و هود استیل در آشپزخانه صنعتی',1536,1024,true)}</picture><div class="cinema-fire-layer" data-live-fire-layer aria-hidden="true"></div></div><a class="cinema-scroll-cue" href="#tivan-title" aria-label="پیمایش به معرفی تیوان"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14m-5-5 5 5 5-5"/></svg></a>
    <div class="wrap v2-hero-inner">
-     <div class="v2-hero-copy">${label('تجهیزات آشپزخانه صنعتی تیوان')}<h1 id="tivan-title">تجربه پروژه‌های بزرگ،<br><span class="ent-slogan-clause">برای کسب‌وکارهای سراسر ایران</span></h1><p>هلدینگ صنعتی تیوان، از معرفی و انتخاب تجهیزات تا بررسی چیدمان و تأمین آشپزخانهٔ حرفه‌ای.</p>
+     <div class="v2-hero-copy">${label('تجهیزات آشپزخانه صنعتی تیوان')}<h1 id="tivan-title" tabindex="-1">تجربه پروژه‌های بزرگ،<br><span class="ent-slogan-clause">برای کسب‌وکارهای سراسر ایران</span></h1><p>هلدینگ صنعتی تیوان، از معرفی و انتخاب تجهیزات تا بررسی چیدمان و تأمین آشپزخانهٔ حرفه‌ای.</p>
      <div class="actions hero-actions">${heroCta('/shop','دیدن تجهیزات')}${heroCta('/studio','طراحی چیدمان','glass')}${heroCta('/request','تماس و مشاوره','glass')}</div></div>
      <div class="v2-hero-foot"><a href="#tivan-intro"><span aria-hidden="true">↓</span> کشف تیوان</a><small>تصویر مفهومی آشپزخانه صنعتی</small></div>
    </div>
@@ -110,6 +110,7 @@ export function home(info,products) {
 
 export function setupHome() {
  setupUltra();
+ setupMobileCinema();
  const motion = matchMedia('(prefers-reduced-motion: no-preference)');
  const wide = matchMedia('(min-width: 761px)');
  const elements = [...document.querySelectorAll('[data-drift]')];
@@ -149,4 +150,69 @@ export function setupHome() {
   }
  }, {threshold:.25});
  document.querySelectorAll('[data-reveal]').forEach(element => observer.observe(element));
+}
+
+function setupMobileCinema() {
+ const hero = document.querySelector('.v2-hero');
+ const copy = hero.querySelector('.v2-hero-copy');
+ const header = document.querySelector('#header');
+ const notice = document.querySelector('.presentation-notice');
+ const preference = matchMedia('(max-width: 760px) and (prefers-reduced-motion: no-preference)');
+ const pieces = [copy.querySelector('h1'), ...copy.querySelectorAll('p:not(.v2-label), .hero-actions')];
+ let frame = 0;
+ let observer;
+
+ function draw() {
+  frame = 0;
+  if (!preference.matches) return;
+  const {top, bottom} = hero.getBoundingClientRect();
+  const viewport = document.documentElement.clientHeight;
+  const opening = top > Math.max(0, header.offsetHeight + (notice?.offsetHeight ?? 0) - 24);
+  document.body.classList.toggle('cinema-opening-view', opening);
+  if (bottom <= 0) return;
+  const copyTop = copy.getBoundingClientRect().top;
+
+  const lead = (viewport - copyTop - 12) / Math.min(190, viewport * .28);
+  const clamp = value => Math.min(1, Math.max(0, value));
+  const progress = clamp(lead);
+  hero.style.setProperty('--cinema-shade', clamp(lead * .9));
+  copy.style.setProperty('--cinema-label', progress);
+  pieces.forEach((element, index) => {
+   const value = clamp(lead - index * .29);
+   element.style.setProperty('--cinema-opacity', value);
+   element.style.setProperty('--cinema-offset', (1 - value) * 22 + 'px');
+  });
+ }
+
+ function schedule() {
+  if (!frame) frame = requestAnimationFrame(draw);
+ }
+
+ function measure() {
+  const chromeHeight = header.offsetHeight + (notice?.offsetHeight ?? 0);
+  hero.style.setProperty('--cinema-chrome', chromeHeight + 'px');
+  schedule();
+ }
+
+ function sync() {
+  observer?.disconnect();
+  removeEventListener('scroll', schedule);
+  removeEventListener('resize', measure);
+  cancelAnimationFrame(frame);
+  frame = 0;
+  hero.classList.toggle('cinema-on', preference.matches);
+  if (!preference.matches) {
+   document.body.classList.remove('cinema-opening-view');
+   return;
+  }
+  observer = new ResizeObserver(measure);
+  observer.observe(header);
+  if (notice) observer.observe(notice);
+  addEventListener('scroll', schedule, {passive:true});
+  addEventListener('resize', measure, {passive:true});
+  measure();
+ }
+ if (!('ResizeObserver' in window) || !CSS.supports('position', 'sticky')) return;
+ preference.addEventListener('change', sync);
+ sync();
 }
