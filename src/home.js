@@ -1,3 +1,4 @@
+import {setupLiveFire} from './live-fire.js?v=4.4-live-fire';
 import {enterpriseHome,nationalHome} from './enterprise.js';
 import {guides} from './guides.js';
 import {activities,marketSections,departmentSections,arrivals,packages,budgetSection,gallery,photography,setupUltra} from './ultra.js';
@@ -111,6 +112,7 @@ export function home(info,products) {
 export function setupHome() {
  setupUltra();
  setupMobileCinema();
+ setupLiveFire();
  const motion = matchMedia('(prefers-reduced-motion: no-preference)');
  const wide = matchMedia('(min-width: 761px)');
  const elements = [...document.querySelectorAll('[data-drift]')];

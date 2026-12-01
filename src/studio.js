@@ -1,5 +1,5 @@
 import {fa,money,recommend,categories} from './catalog.js';
-import {esc,get,save,notify,requestProject,products} from './app.js?v=4.4.0';
+import {esc,get,save,notify,requestProject,products} from './app.js?v=4.4-live-fire';
 
 const types = [['restaurant','رستوران'],['cafe','کافی‌شاپ'],['fast','فست‌فود'],['catering','کترینگ']];
 const base = {kind:'restaurant',area:48,budget:650,meals:180};

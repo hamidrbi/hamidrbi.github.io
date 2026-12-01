@@ -3,9 +3,9 @@ import {enterprisePage} from './enterprise.js';
 import {setupEnterprise} from './enterprise-ui.js';
 import {metadata} from './seo.js';
 import {guides} from './guides.js';
-import {home, setupHome} from './home.js?v=4.4.0';
+import {home, setupHome} from './home.js?v=4.4-live-fire';
 import {brand,businesses,categories,seed,fa,money,normalize,numeric,recommend} from './catalog.js';
-import {studio,setupStudio} from './studio.js?v=4.4.0';
+import {studio,setupStudio} from './studio.js?v=4.4-live-fire';
 import {megaMenu,setupMega,powerTypes,budgetSelection,budgetResult} from './commerce.js';
 
 if(presentation&&location.pathname.length>1&&location.pathname.endsWith('/')){
